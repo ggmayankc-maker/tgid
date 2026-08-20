@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telegram Profile Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="telegram-logo">
+                ✈
+            </div>
+
+            <h1>Telegram Profile</h1>
+
+            <p class="subtitle">
+                Enter a Telegram numeric user ID
+            </p>
+
+            <div class="input-group">
+
+                <label for="userId">
+                    Telegram User ID
+                </label>
+
+                <input
+                    type="text"
+                    id="userId"
+                    placeholder="Enter numeric ID"
+                    inputmode="numeric"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <button id="findBtn">
+                Find Profile
+            </button>
+
+            <p id="error">
+                Please enter a valid Telegram user ID.
+            </p>
+
+            <div id="result" class="result">
+
+                <div class="user-icon">
+                    👤
+                </div>
+
+                <h2>Telegram User</h2>
+
+                <p id="displayId"></p>
+
+                <a
+                    id="profileLink"
+                    href="#"
+                >
+                    Open Profile
+                </a>
+
+            </div>
+
+            <div class="footer">
+                <span>TELEGRAM PROFILE FINDER</span>
+                <span>•</span>
+                <strong>DEVELOPED BY MAYANK</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

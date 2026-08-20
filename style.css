@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1d100c;
+    --card: #2b1813;
+    --card-light: #321b15;
+    --border: #684033;
+
+    --yellow: #ffd965;
+    --yellow-dark: #b98c32;
+
+    --pink: #ed3f70;
+    --pink-dark: #a9274d;
+
+    --text: #f8eee7;
+    --muted: #a68e83;
+    --green: #b8e66b;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--text);
+
+    font-family: "Manrope", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 5%,
+            rgba(238, 72, 112, 0.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 25%,
+            rgba(255, 217, 101, 0.08),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #160b08 0%,
+            #25130e 45%,
+            #170b08 100%
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* Subtle texture */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.025) 0px,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+
+    mix-blend-mode: overlay;
+}
+
+
+/* Main */
+
+.container {
+    width: 100%;
+    max-width: 470px;
+
+    margin: 0 auto;
+
+    padding: 55px 18px 25px;
+}
+
+
+/* Main card */
+
+.card {
+    position: relative;
+
+    padding: 30px 24px;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(59, 31, 24, 0.95),
+            rgba(37, 19, 14, 0.96)
+        );
+
+    border: 1px solid rgba(125, 75, 56, 0.65);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255,255,255,0.025);
+
+    overflow: hidden;
+}
+
+
+/* Decorative glow */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -100px;
+    right: -70px;
+
+    border-radius: 50%;
+
+    background: rgba(237, 63, 112, 0.08);
+
+    filter: blur(20px);
+
+    pointer-events: none;
+}
+
+
+/* Telegram icon */
+
+.telegram-logo {
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    font-size: 31px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #2cafe6,
+            #177ba9
+        );
+
+    box-shadow:
+        0 12px 30px rgba(34, 158, 217, 0.25);
+
+    transform: rotate(-2deg);
+}
+
+
+/* Heading */
+
+h1 {
+    text-align: center;
+
+    font-size: 29px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+
+/* Label */
+
+label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #d8c5bb;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.4px;
+}
+
+
+/* Input */
+
+input {
+    width: 100%;
+
+    padding: 17px 16px;
+
+    border-radius: 15px;
+
+    border: 1px solid var(--border);
+
+    outline: none;
+
+    background:
+        rgba(18, 9, 7, 0.65);
+
+    color: var(--text);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+input::placeholder {
+    color: #735f56;
+}
+
+input:focus {
+    border-color: var(--yellow);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 217, 101, 0.08),
+        0 8px 30px rgba(0,0,0,0.15);
+}
+
+
+/* Find button */
+
+button {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 17px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: var(--yellow);
+
+    color: #3b2414;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 0 var(--yellow-dark),
+        0 12px 25px rgba(255, 217, 101, 0.12);
+
+    transition: 0.18s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 0 var(--yellow-dark),
+        0 15px 30px rgba(255, 217, 101, 0.16);
+}
+
+button:active {
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 var(--yellow-dark);
+}
+
+
+/* Error */
+
+#error {
+    display: none;
+
+    margin-top: 12px;
+
+    padding: 10px;
+
+    text-align: center;
+
+    color: #ff899f;
+
+    font-size: 12px;
+}
+
+
+/* Result */
+
+.result {
+    display: none;
+
+    margin-top: 22px;
+
+    padding: 22px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(53, 28, 21, 0.95),
+            rgba(38, 19, 14, 0.95)
+        );
+
+    border: 1px solid rgba(125, 75, 56, 0.55);
+}
+
+
+/* User icon */
+
+.user-icon {
+    width: 62px;
+    height: 62px;
+
+    margin: 0 auto 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e94171,
+            #9f274b
+        );
+
+    font-size: 25px;
+
+    box-shadow:
+        0 10px 25px rgba(237, 63, 112, 0.18);
+}
+
+.result h2 {
+    text-align: center;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+#displayId {
+    text-align: center;
+
+    color: var(--muted);
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 12px;
+
+    margin-bottom: 17px;
+}
+
+
+/* Open profile */
+
+#profileLink {
+    display: block;
+
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    background: var(--pink);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 5px 0 var(--pink-dark),
+        0 12px 25px rgba(237, 63, 112, 0.15);
+
+    transition: 0.18s;
+}
+
+#profileLink:hover {
+    transform: translateY(-2px);
+
+    background: #f14a79;
+}
+
+#profileLink:active {
+    transform: translateY(3px);
+
+    box-shadow:
+        0 2px 0 var(--pink-dark);
+}
+
+
+/* Footer */
+
+.footer {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 28px;
+
+    color: #806c62;
+
+    font-family: "DM Mono", monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+.footer::before {
+    content: "";
+
+    width: 42px;
+    height: 1px;
+
+    background: #856b3d;
+}
+
+.footer strong {
+    color: var(--yellow);
+
+    font-weight: 500;
+}
+
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 35px 14px 20px;
+    }
+
+    .card {
+        padding: 27px 20px;
+
+        border-radius: 25px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .telegram-logo {
+        width: 65px;
+        height: 65px;
+    }
+}
